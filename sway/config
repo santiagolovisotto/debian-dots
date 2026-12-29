@@ -4,6 +4,8 @@ include ~/.config/sway/outputs
 include ~/.config/sway/workspaces
 include ~/.config/sway/noctalia
 
+xwayland force
+
 set $mod Mod4
 set $term foot
 set $file-explorer QT_QPA_PLATFORMTHEME=kde dolphin
@@ -12,7 +14,7 @@ set $browser firefox --new-window
 exec_always {
     gsettings set org.gnome.desktop.interface cursor-size 24
     hash dbus-update-activation-environment 2>/dev/null && \
-    dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK PATH XDG_DATA_DIRS XDG_CURRENT_DESKTOP QT_QPA_PLATFORMTHEME
+    dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK PATH XDG_DATA_DIRS XDG_CURRENT_DESKTOP=sway XDG_SESSION_DESKTOP=sway QT_QPA_PLATFORMTHEME
     dbus-update-activation-environment --systemd GTK_THEME
 }
 

@@ -66,6 +66,17 @@ export QT_QPA_PLATFORM=wayland
 export QT_QPA_PLATFORMTHEME=kde
 export MOZ_ENABLE_WAYLAND=1
 
+vlc() {
+    QT_QPA_PLATFORM=xcb /usr/bin/vlc --intf qt "$@"
+}
+
+aicommit() {
+    command ollama-commit \
+        --model qwen2.5-coder:3b \
+        --hint "Write a concise Conventional Commit message in English." \
+        "$@"
+}
+
 # FZF integration
 if [ -f /usr/share/doc/fzf/examples/key-bindings.bash ]; then
   source /usr/share/doc/fzf/examples/key-bindings.bash

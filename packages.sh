@@ -4,6 +4,9 @@ set -e
 
 sudo sed -i '/^deb cdrom:/s/^/#/' /etc/apt/sources.list
 
+if ! dpkg --print-foreign-architectures | grep -Fxq i386; then
+    sudo dpkg --add-architecture i386
+fi
 sudo apt update
 
 sudo apt install -y \
@@ -12,11 +15,14 @@ sudo apt install -y \
     wget \
     unzip \
     zip \
+    micro \
     ripgrep \
     fd-find \
     fzf \
+    pipx \
     wl-clipboard \
     foot \
+    xwayland \
     kew \
     sway \
     autotiling \
@@ -51,9 +57,15 @@ sudo apt install -y \
     kde-style-breeze \
     plasma-integration \
     xdg-desktop-portal-kde \
+    xdg-desktop-portal-gtk \
     xdg-utils \
+    desktop-file-utils \
     libkf6config-bin \
     okular \
+    ark \
+    gwenview \
+    7zip \
+    qt6-image-formats-plugins \
     xdg-desktop-portal-wlr \
     polkit-kde-agent-1 \
     libwebp7 \
@@ -63,6 +75,9 @@ sudo apt install -y \
     cups-client \
     cups-bsd \
     gtklp \
+    vlc \
+    vlc-plugin-qt \
+    libc6:i386 \
     lame \
     unrar-free \
     bzip2 \

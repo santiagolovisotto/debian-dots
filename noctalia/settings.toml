@@ -6,8 +6,6 @@ end = [ "clipboard", "volume", "battery", "tray", "control-center" ]
 margin_ends = 0
 position = "bottom"
 radius = 0
-reserve_space = false
-smart_auto_hide = true
 start = [ "workspaces", "active_window" ]
 widget_spacing = 12
 
@@ -27,8 +25,10 @@ polkit_agent = true
 
     [shell.launcher]
     categories = false
+    colorize_icons = true
+    compact = true
+    default_view = "all"
     fetch_exchange_rates = false
-    show_icons = false
     sort_by_usage = false
 
         [shell.launcher.providers.calculator]

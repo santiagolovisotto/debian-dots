@@ -11,8 +11,9 @@ No es un instalador genérico: refleja las decisiones de este setup. Usa Sway y 
 | Área | Qué deja preparado |
 | --- | --- |
 | Escritorio | Sway, Noctalia, Foot, fondos y ajustes de sesión |
-| Archivos | Dolphin con Breeze Dark, acción para abrir Foot y gestor predeterminado para carpetas |
-| Herramientas | Firefox, utilidades de terminal, audio, Bluetooth, discos extraíbles e impresión |
+| Archivos | Dolphin con Breeze Dark, Ark, Gwenview, Okular, Micro y acción para abrir Foot |
+| Herramientas | Firefox, VLC para audio y video, compatibilidad i386 para Steam, utilidades de terminal, Bluetooth, discos extraíbles e impresión |
+| IA local | Ollama, Qwen2.5-Coder 3B y `aicommit` para sugerir mensajes de commit en inglés |
 | VS Code | Instalación por APT, tema AMOLED, iconos Nomo Dark, preferencias personales y Container Tools |
 | Contenedores | Docker Engine, Compose y Buildx; agrega tu usuario al grupo `docker` |
 | Desarrollo web | Node.js 24 LTS, TypeScript y NestJS CLI, con npm global configurado para tu usuario |
@@ -28,6 +29,8 @@ bash main.sh
 ```
 
 El instalador usa `sudo` para instalar paquetes, agregar repositorios y configurar servicios. Al final te pregunta si querés reiniciar.
+
+También instala Ollama y descarga el modelo local Qwen2.5-Coder 3B, que ocupa aproximadamente 1,9 GB. Después de la instalación, prepará los cambios con `git add` y ejecutá `aicommit`; analiza lo staged, propone un mensaje en inglés y espera tu confirmación antes de commitear.
 
 Una vez que terminó, el sistema y las configuraciones quedan instalados en Debian; podés borrar la carpeta del repositorio. Después de reiniciar, iniciá sesión en la consola y ejecutá `sway` para entrar al escritorio. Si elegís no reiniciar en el momento, cerrá sesión y volvé a entrar para que se active el grupo `docker`.
 
@@ -53,6 +56,7 @@ Docker Compose queda instalado por separado, listo para que lo uses cuando lo ne
 | `vscode/` | Instalador APT y preferencias de VS Code |
 | `docker/` | Instalación y configuración de Docker Engine y Compose |
 | `node/` | Instalación de Node.js, TypeScript y NestJS |
+| `ai/` | Ollama y el asistente local de mensajes de commit |
 | `wallpapers/` | Fondos que instala el script |
 | `packages.sh` | Paquetes base de Debian |
 | `dotfiles.sh` | Copia de configuraciones y ajustes de Dolphin |
@@ -64,7 +68,9 @@ Docker Compose queda instalado por separado, listo para que lo uses cuando lo ne
 
 - `network.sh` guarda una copia de `/etc/network/interfaces` en `/etc/network/interfaces.backup` y deja ese archivo con la configuración de loopback para que NetworkManager administre las interfaces. Si no puede recuperar el Wi-Fi automáticamente, podés conectarte con `nmtui`.
 - Docker agrega tu usuario al grupo `docker`. Los cambios de grupo requieren una nueva sesión.
-- Dolphin se registra como gestor predeterminado de carpetas y Okular para PDF. Su menú de contexto abre Foot en la carpeta actual. HDMI-A-1 inicia en workspace 1 y DP-3 en workspace 6. Los diálogos xdg-desktop-portal usan KDE, mientras que las capturas y la compartición de pantalla usan wlroots.
+- Dolphin se registra como gestor predeterminado de carpetas; Okular abre PDF, Ark archivos comprimidos, Gwenview imágenes, VLC audio y video, y Micro archivos de texto. VLC usa XWayland porque su interfaz Qt 5 no inicia bien como cliente Wayland nativo. El menú de Dolphin abre Foot en la carpeta actual. HDMI-A-1 inicia en workspace 1 y DP-3 en workspace 6. Sway publica su escritorio a D-Bus para que el selector de aplicaciones GTK y el selector de archivos KDE se inicien con el portal correcto; las capturas y la compartición de pantalla usan wlroots.
+- `packages.sh` habilita i386 e instala `libc6:i386` para Steam. `xterm` no está en la lista de paquetes; el lanzador de Steam lo requiere como alternativa a GNOME Terminal o Konsole, así que quitarlo haría que APT instale GNOME Terminal para mantener Steam.
+- `aicommit` analiza los cambios staged con Ollama local. No crea el commit hasta que aceptes el mensaje.
 - Sway detecta las pantallas conectadas sin fijar nombres, resolución ni orientación. Para acomodar tus dos pantallas y guardar esa disposición, ejecutá `nwg-displays` dentro de Sway y aplicá el diseño; `nwg-displays` guarda la configuración y Sway la carga al iniciar.
 - CI revisa la sintaxis y ShellCheck de los scripts en Debian 13. No ejecuta una instalación completa, porque esa parte modifica el sistema y la red.
 - Dependabot propone actualizaciones semanales para las GitHub Actions del workflow.

@@ -30,17 +30,57 @@ cp -f vscode/settings.json "$HOME/.config/Code/User/settings.json"
 mkdir -p "$HOME/.config/xdg-desktop-portal"
 cp -f xdg-desktop-portal/sway-portals.conf \
     "$HOME/.config/xdg-desktop-portal/sway-portals.conf"
+mkdir -p "$HOME/.config/menus"
+cp -f xdg/menus/applications.menu \
+    "$HOME/.config/menus/applications.menu"
 mkdir -p "$HOME/.local/share/kio/servicemenus"
 rm -f "$HOME/.local/share/kio/servicemenus/open-konsole-here.desktop" \
     "$HOME/.local/share/kio/servicemenus/open-foot-here.desktop"
 cp -f kio/servicemenus/open-foot-here.desktop \
     "$HOME/.local/share/kio/servicemenus/open-foot-here.desktop"
 chmod +x "$HOME/.local/share/kio/servicemenus/open-foot-here.desktop"
-kbuildsycoca6 --noincremental >/dev/null 2>&1
 xdg-mime default org.kde.dolphin.desktop inode/directory
 xdg-mime default org.kde.dolphin.desktop application/x-directory
 xdg-mime default org.kde.okular.desktop application/pdf
 xdg-mime default org.kde.okular.desktop application/x-pdf
+xdg-mime default micro.desktop text/plain
+for mime_type in \
+    application/zip application/x-zip application/x-zip-compressed \
+    application/x-7z-compressed application/vnd.rar application/x-rar \
+    application/x-rar-compressed application/x-tar application/gzip \
+    application/x-gzip application/x-bzip2 application/x-xz \
+    application/zstd application/x-compressed-tar; do
+    xdg-mime default org.kde.ark.desktop "$mime_type"
+done
+for mime_type in \
+    image/jpeg image/png image/gif image/webp image/bmp image/tiff \
+    image/svg+xml image/avif image/heic; do
+    xdg-mime default org.kde.gwenview.desktop "$mime_type"
+done
+for mime_type in \
+    audio/mpeg audio/mp3 audio/x-mpeg audio/x-mpeg-3 audio/mpeg3 audio/x-mp3 \
+    audio/flac audio/ogg audio/opus audio/wav audio/x-wav audio/aac audio/mp4 \
+    video/mp4 video/x-matroska video/webm video/x-msvideo video/mpeg \
+    video/quicktime video/x-flv video/x-ms-wmv video/ogg; do
+    xdg-mime default vlc.desktop "$mime_type"
+done
+mkdir -p "$HOME/.local/share/applications"
+cp -f /usr/share/applications/vlc.desktop \
+    "$HOME/.local/share/applications/vlc.desktop"
+sed -i \
+    's|^Exec=.*|Exec=env QT_QPA_PLATFORM=xcb /usr/bin/vlc --intf qt --started-from-file %U|' \
+    "$HOME/.local/share/applications/vlc.desktop"
+mkdir -p "$HOME/.config/vlc"
+if grep -q '^intf=' "$HOME/.config/vlc/vlcrc" 2>/dev/null; then
+    sed -i 's/^intf=.*/intf=qt/' "$HOME/.config/vlc/vlcrc"
+else
+    printf '\nintf=qt\n' >> "$HOME/.config/vlc/vlcrc"
+fi
+if command -v update-desktop-database >/dev/null 2>&1; then
+    sudo update-desktop-database /usr/share/applications
+    update-desktop-database "$HOME/.local/share/applications"
+fi
+kbuildsycoca6 --noincremental >/dev/null 2>&1
 sudo sed -i \
     '/^QT_QPA_PLATFORMTHEME=/d; /^QT_STYLE_OVERRIDE=/d' \
     /etc/environment

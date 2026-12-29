@@ -28,6 +28,9 @@ EOF
 echo -e "${G}Installing packages...${RESET}"
 bash packages.sh
 
+echo -e "${G}Installing local AI commit helper...${RESET}"
+bash ai/ollama.sh
+
 echo -e "${G}Installing Visual Studio Code...${RESET}"
 bash vscode/install.sh
 
