@@ -46,8 +46,12 @@ sudo apt install -y \
     pipewire-pulse \
     pavucontrol \
     dolphin \
+    kio-extras \
     breeze \
     kde-style-breeze \
+    plasma-integration \
+    xdg-desktop-portal-kde \
+    xdg-utils \
     libkf6config-bin \
     okular \
     xdg-desktop-portal-wlr \

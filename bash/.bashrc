@@ -63,6 +63,7 @@ fi
 # Exports
 export PATH="$HOME/.local/bin:$PATH"
 export QT_QPA_PLATFORM=wayland
+export QT_QPA_PLATFORMTHEME=kde
 export MOZ_ENABLE_WAYLAND=1
 
 # FZF integration

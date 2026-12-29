@@ -11,9 +11,9 @@ No es un instalador genérico: refleja las decisiones de este setup. Usa Sway y 
 | Área | Qué deja preparado |
 | --- | --- |
 | Escritorio | Sway, Noctalia, Foot, fondos y ajustes de sesión |
-| Archivos | Dolphin con Breeze Dark y la acción nativa para abrir Foot en la carpeta actual |
+| Archivos | Dolphin con Breeze Dark, acción para abrir Foot y gestor predeterminado para carpetas |
 | Herramientas | Firefox, utilidades de terminal, audio, Bluetooth, discos extraíbles e impresión |
-| VS Code | Instalación por APT, preferencias personales y Container Tools para Docker y Compose |
+| VS Code | Instalación por APT, tema AMOLED, iconos Nomo Dark, preferencias personales y Container Tools |
 | Contenedores | Docker Engine, Compose y Buildx; agrega tu usuario al grupo `docker` |
 | Desarrollo web | Node.js 24 LTS, TypeScript y NestJS CLI, con npm global configurado para tu usuario |
 | Pantallas | Sway detecta las pantallas conectadas; `nwg-displays` permite acomodarlas y guardar el diseño |
@@ -49,6 +49,7 @@ Docker Compose queda instalado por separado, listo para que lo uses cuando lo ne
 | --- | --- |
 | `bash/`, `foot/`, `sway/` | Configuración de shell, terminal y compositor |
 | `noctalia/` | Instalación y preferencias de Noctalia |
+| `xdg-desktop-portal/` | Diálogos KDE para elegir archivos y aplicaciones en Sway |
 | `vscode/` | Instalador APT y preferencias de VS Code |
 | `docker/` | Instalación y configuración de Docker Engine y Compose |
 | `node/` | Instalación de Node.js, TypeScript y NestJS |
@@ -63,6 +64,7 @@ Docker Compose queda instalado por separado, listo para que lo uses cuando lo ne
 
 - `network.sh` guarda una copia de `/etc/network/interfaces` en `/etc/network/interfaces.backup` y deja ese archivo con la configuración de loopback para que NetworkManager administre las interfaces. Si no puede recuperar el Wi-Fi automáticamente, podés conectarte con `nmtui`.
 - Docker agrega tu usuario al grupo `docker`. Los cambios de grupo requieren una nueva sesión.
+- Dolphin se registra como gestor predeterminado de carpetas y Okular para PDF. Su menú de contexto abre Foot en la carpeta actual. HDMI-A-1 inicia en workspace 1 y DP-3 en workspace 6. Los diálogos xdg-desktop-portal usan KDE, mientras que las capturas y la compartición de pantalla usan wlroots.
 - Sway detecta las pantallas conectadas sin fijar nombres, resolución ni orientación. Para acomodar tus dos pantallas y guardar esa disposición, ejecutá `nwg-displays` dentro de Sway y aplicá el diseño; `nwg-displays` guarda la configuración y Sway la carga al iniciar.
 - CI revisa la sintaxis y ShellCheck de los scripts en Debian 13. No ejecuta una instalación completa, porque esa parte modifica el sistema y la red.
 - Dependabot propone actualizaciones semanales para las GitHub Actions del workflow.

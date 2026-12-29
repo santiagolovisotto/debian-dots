@@ -20,4 +20,6 @@ EOF
 
 sudo apt update
 sudo apt install -y code
+code --install-extension rendinjast.amoled-black
+code --install-extension be5invis.vscode-icontheme-nomo-dark
 code --install-extension ms-azuretools.vscode-containers

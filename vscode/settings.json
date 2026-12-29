@@ -189,5 +189,7 @@
     "workbench.browser.showInTitleBar": false,
     "chat.disableAIFeatures": true,
     "terminal.integrated.defaultProfile.linux": "bash",
-    "terminal.integrated.inheritEnv": true
+    "terminal.integrated.inheritEnv": true,
+    "workbench.colorTheme": "AMOLED Black Shiny",
+    "workbench.iconTheme": "vs-nomo-dark"
 }

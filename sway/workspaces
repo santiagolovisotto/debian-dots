@@ -1,0 +1,6 @@
+# HDMI is the primary display; DP is the secondary display.
+workspace number 1 output HDMI-A-1
+workspace number 6 output DP-3
+
+# Move the initially-created workspaces through Sway IPC at startup/reload.
+exec_always swaymsg 'workspace number 1; move workspace to output HDMI-A-1; workspace number 6; move workspace to output DP-3; workspace number 1'

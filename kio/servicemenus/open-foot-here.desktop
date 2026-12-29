@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=inode/directory;
+Actions=openFootHere;
+X-KDE-Priority=TopLevel
+
+[Desktop Action openFootHere]
+Name=Open Foot Here
+Icon=foot
+TryExec=foot
+Exec=foot --working-directory "%f"
