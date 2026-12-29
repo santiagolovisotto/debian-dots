@@ -1,0 +1,26 @@
+name: Validate shell scripts
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install validation tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends bash shellcheck
+
+      - name: Check Bash syntax
+        run: |
+          bash -n main.sh packages.sh dotfiles.sh hide.sh network.sh noctalia/noctalia.sh vscode/install.sh docker/docker.sh node/install.sh
+
+      - name: Run ShellCheck
+        run: shellcheck --severity=error main.sh packages.sh dotfiles.sh hide.sh network.sh noctalia/noctalia.sh vscode/install.sh docker/docker.sh node/install.sh
