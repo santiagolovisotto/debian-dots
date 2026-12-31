@@ -37,6 +37,12 @@ bash vscode/install.sh
 echo -e "${G}Installing Docker...${RESET}"
 bash docker/docker.sh
 
+echo -e "${G}Installing Open WebUI for local Ollama...${RESET}"
+bash ai/open-webui.sh
+
+echo -e "${G}Installing the Realtek rtw88 Wi-Fi driver...${RESET}"
+bash drivers/rtw88/install.sh
+
 echo -e "${G}Installing Node.js, TypeScript and NestJS...${RESET}"
 bash node/install.sh
 

@@ -66,12 +66,23 @@ export QT_QPA_PLATFORM=wayland
 export QT_QPA_PLATFORMTHEME=kde
 export MOZ_ENABLE_WAYLAND=1
 
+# Open WebUI reaches Ollama over Docker's private bridge. Keep local CLI
+# clients, including aicommit, pointed at that same host listener.
+ollama_dropin='/etc/systemd/system/ollama.service.d/docker-bridge.conf'
+if [ -r "$ollama_dropin" ]; then
+    ollama_bind=$(sed -n 's/^Environment="OLLAMA_HOST=\([^"]*\)"$/\1/p' "$ollama_dropin")
+    if [ -n "$ollama_bind" ]; then
+        export OLLAMA_HOST="http://${ollama_bind}"
+    fi
+fi
+
 vlc() {
     QT_QPA_PLATFORM=xcb /usr/bin/vlc --intf qt "$@"
 }
 
 aicommit() {
     command ollama-commit \
+        --host "${OLLAMA_HOST:-http://localhost:11434}" \
         --model qwen2.5-coder:3b \
         --hint "Write a concise Conventional Commit message in English." \
         "$@"

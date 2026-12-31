@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Jellyfin
+Comment=Open your local Jellyfin media library
+Exec=xdg-open http://localhost:8096
+Icon=video-x-generic
+Terminal=false
+StartupNotify=true
+Categories=AudioVideo;Video;
+Keywords=media;movies;series;music;streaming;

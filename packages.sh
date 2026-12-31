@@ -34,6 +34,8 @@ sudo apt install -y \
     brightnessctl \
     zoxide \
     build-essential \
+    dkms \
+    linux-headers-amd64 \
     network-manager \
     network-manager-gnome \
     libglib2.0-bin \

@@ -3,6 +3,16 @@
 set -euo pipefail
 
 model='qwen2.5-coder:3b'
+ollama_host='http://127.0.0.1:11434'
+ollama_dropin='/etc/systemd/system/ollama.service.d/docker-bridge.conf'
+
+if [ -r "$ollama_dropin" ]; then
+    ollama_bind=$(sed -n 's/^Environment="OLLAMA_HOST=\([^"]*\)"$/\1/p' "$ollama_dropin")
+    if [ -n "$ollama_bind" ]; then
+        ollama_host="http://${ollama_bind}"
+    fi
+fi
+export OLLAMA_HOST="$ollama_host"
 
 if ! command -v ollama >/dev/null 2>&1; then
     curl -fsSL https://ollama.com/install.sh | sh
@@ -12,7 +22,7 @@ sudo systemctl enable --now ollama
 
 ollama_ready=false
 for _ in {1..60}; do
-    if curl --silent --fail http://127.0.0.1:11434/api/tags >/dev/null; then
+    if curl --silent --fail "$ollama_host/api/tags" >/dev/null; then
         ollama_ready=true
         break
     fi
@@ -45,6 +55,6 @@ if ! ollama list | awk 'NR > 1 {print $1}' | grep -Fxq "$model"; then
     fi
 fi
 
-pipx install --force 'ollama-commit==0.1.0'
+pipx install 'ollama-commit==0.1.0'
 
 echo 'Local commit helper is ready. Stage changes and run: aicommit'

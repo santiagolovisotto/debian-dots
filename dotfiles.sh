@@ -65,6 +65,8 @@ for mime_type in \
     xdg-mime default vlc.desktop "$mime_type"
 done
 mkdir -p "$HOME/.local/share/applications"
+cp -f applications/jellyfin.desktop \
+    applications/open-webui.desktop "$HOME/.local/share/applications/"
 cp -f /usr/share/applications/vlc.desktop \
     "$HOME/.local/share/applications/vlc.desktop"
 sed -i \

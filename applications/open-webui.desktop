@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Open WebUI
+Comment=Open your local AI assistant
+Exec=xdg-open http://localhost:3001
+Icon=applications-internet
+Terminal=false
+StartupNotify=true
+Categories=Network;WebBrowser;
+Keywords=ai;assistant;ollama;chat;llm;
