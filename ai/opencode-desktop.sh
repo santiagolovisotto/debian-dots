@@ -3,8 +3,8 @@
 set -euo pipefail
 
 download_url='https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-linux-amd64.deb'
-model_config_file="$HOME/.config/debian-dots/ollama-model"
-model_id='qwen2.5-coder:3b'
+model_config_file="$HOME/.config/debian-dots/opencode-model"
+model_id='qwen2.5-coder:3b-opencode-16k'
 config_dir="$HOME/.config/opencode"
 config_file="$config_dir/opencode.json"
 ollama_dropin='/etc/systemd/system/ollama.service.d/docker-bridge.conf'
@@ -75,6 +75,9 @@ config["model"] = model
 provider = config.setdefault("providers", {}).setdefault("ollama", {})
 provider.setdefault("name", "Ollama")
 provider.setdefault("settings", {})["baseURL"] = ollama_url
+model_config = provider.setdefault("models", {}).setdefault(model, {})
+model_config.setdefault("name", model)
+model_config["limit"] = {"context": 16384, "output": 4096}
 
 with config_path.open("w", encoding="utf-8") as config_file:
     json.dump(config, config_file, indent=2)

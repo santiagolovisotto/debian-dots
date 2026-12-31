@@ -82,8 +82,8 @@ vlc() {
 
 aicommit() {
     local selected_model='qwen2.5-coder:3b'
-    if [ -r "$HOME/.config/debian-dots/ollama-model" ]; then
-        IFS= read -r selected_model < "$HOME/.config/debian-dots/ollama-model"
+    if [ -r "$HOME/.config/debian-dots/aicommit-model" ]; then
+        IFS= read -r selected_model < "$HOME/.config/debian-dots/aicommit-model"
     fi
     command ollama-commit \
         --host "${OLLAMA_HOST:-http://localhost:11434}" \
