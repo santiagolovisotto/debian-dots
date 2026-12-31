@@ -67,6 +67,16 @@ done
 mkdir -p "$HOME/.local/share/applications"
 cp -f applications/jellyfin.desktop \
     applications/open-webui.desktop "$HOME/.local/share/applications/"
+if [ -f /usr/share/applications/firefox-esr.desktop ]; then
+    if command -v xdg-settings >/dev/null 2>&1; then
+        xdg-settings set default-web-browser firefox-esr.desktop || true
+    fi
+    if command -v xdg-mime >/dev/null 2>&1; then
+        xdg-mime default firefox-esr.desktop \
+            x-scheme-handler/http x-scheme-handler/https \
+            text/html application/xhtml+xml
+    fi
+fi
 cp -f /usr/share/applications/vlc.desktop \
     "$HOME/.local/share/applications/vlc.desktop"
 sed -i \

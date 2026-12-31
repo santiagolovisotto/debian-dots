@@ -20,7 +20,7 @@ jobs:
 
       - name: Check Bash syntax
         run: |
-          bash -n main.sh packages.sh dotfiles.sh hide.sh network.sh noctalia/noctalia.sh vscode/install.sh docker/docker.sh node/install.sh ai/ollama.sh ai/open-webui.sh drivers/rtw88/install.sh
+          bash -n main.sh packages.sh dotfiles.sh hide.sh network.sh noctalia/noctalia.sh vscode/install.sh docker/docker.sh node/install.sh ai/ollama.sh ai/open-webui.sh ai/opencode-desktop.sh drivers/rtw88/install.sh
 
       - name: Run ShellCheck
-        run: shellcheck --severity=error main.sh packages.sh dotfiles.sh hide.sh network.sh noctalia/noctalia.sh vscode/install.sh docker/docker.sh node/install.sh ai/ollama.sh ai/open-webui.sh drivers/rtw88/install.sh
+        run: shellcheck --severity=error main.sh packages.sh dotfiles.sh hide.sh network.sh noctalia/noctalia.sh vscode/install.sh docker/docker.sh node/install.sh ai/ollama.sh ai/open-webui.sh ai/opencode-desktop.sh drivers/rtw88/install.sh

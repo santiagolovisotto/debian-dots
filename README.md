@@ -13,7 +13,7 @@ No es un instalador genérico: refleja las decisiones de este setup. Usa Sway y 
 | Escritorio | Sway, Noctalia, Foot, fondos y ajustes de sesión |
 | Archivos | Dolphin con Breeze Dark, Ark, Gwenview, Okular, Micro y acción para abrir Foot |
 | Herramientas | Firefox, VLC para audio y video, compatibilidad i386 para Steam, utilidades de terminal, Bluetooth, discos extraíbles e impresión |
-| IA local | Ollama, Qwen2.5-Coder 3B, `aicommit` y Open WebUI en `http://localhost:3001` |
+| IA local | Ollama, Qwen2.5-Coder 3B, `aicommit`, OpenCode Desktop y Open WebUI en `http://localhost:3001` |
 | Wi-Fi | Driver Realtek `rtw88` instalado con DKMS, configuración y firmware |
 | VS Code | Instalación por APT, tema AMOLED, iconos Nomo Dark, preferencias personales y Container Tools |
 | Contenedores | Docker Engine, Compose y Buildx; agrega tu usuario al grupo `docker` |
@@ -31,7 +31,7 @@ bash main.sh
 
 El instalador usa `sudo` para instalar paquetes, agregar repositorios y configurar servicios. Al final te pregunta si querés reiniciar.
 
-También instala Ollama y descarga el modelo local Qwen2.5-Coder 3B, que ocupa aproximadamente 1,9 GB, con hasta cinco intentos y pausas crecientes ante fallos de red. Open WebUI se instala en Docker y queda disponible solo desde el equipo local en `http://localhost:3001`, dejando libre el puerto 3000 para proyectos de desarrollo; la aplicación usa el Ollama del host y conserva sus datos en un volumen Docker. Las adjunciones de chat usan extracción de texto local y pasan el documento al modelo sin embeddings, práctico para documentos cortos como un CV. PDFs escaneados sin capa de texto requieren OCR; esa configuración no está incluida.
+También instala Ollama y permite elegir Qwen2.5-Coder 3B (1,9 GB), 7B (4,7 GB) o 14B (9 GB), todos con 32K de contexto. Se pueden elegir varios; el primero queda como modelo predeterminado de OpenCode y `aicommit`. OpenCode Desktop se instala desde el paquete `.deb` oficial y usa el modelo local elegido por medio de Ollama. Open WebUI se instala en Docker y queda disponible solo desde el equipo local en `http://localhost:3001`, dejando libre el puerto 3000 para proyectos de desarrollo; la aplicación usa el Ollama del host y conserva sus datos en un volumen Docker. Las adjunciones de chat usan extracción de texto local y pasan el documento al modelo sin embeddings, práctico para documentos cortos como un CV. PDFs escaneados sin capa de texto requieren OCR; esa configuración no está incluida.
 
 La primera ejecución de `bash main.sh` instala el setup completo. Volver a ejecutarlo es seguro: APT conserva paquetes instalados, Ollama salta modelos presentes y DKMS evita recompilar el driver si fuente/kernel siguen iguales. Open WebUI recrea el contenedor si cambia la imagen/configuración, conserva los chats y archivos en su volumen y guarda una copia de seguridad de la base antes de migrar los ajustes de documentos. La migración agrega el comando `/practice_english` para practicar conversación con correcciones breves. Para el audio, Open WebUI usa Whisper local por defecto para transcribir; en **Settings → Audio** se puede elegir el idioma inglés. Para escuchar respuestas, cada navegador debe tener una voz habilitada; se puede elegir **Kokoro.js (Browser)** en los ajustes personales de Audio para una voz local de mayor calidad. El menú de aplicaciones incluye accesos a Open WebUI y Jellyfin; Jellyfin requiere ejecutar antes `sudo ./hdd-500gb.sh`. Para actualizar solo una parte, ejecutá `bash ai/ollama.sh`, `bash ai/open-webui.sh` o `bash drivers/rtw88/install.sh` según corresponda.
 
@@ -61,7 +61,7 @@ Docker Compose queda instalado por separado, listo para que lo uses cuando lo ne
 | `vscode/` | Instalador APT y preferencias de VS Code |
 | `docker/` | Instalación y configuración de Docker Engine y Compose |
 | `node/` | Instalación de Node.js, TypeScript y NestJS |
-| `ai/` | Ollama, Open WebUI y el asistente local de mensajes de commit |
+| `ai/` | Ollama, OpenCode Desktop, Open WebUI y el asistente local de mensajes de commit |
 | `drivers/rtw88/` | Fuente, DKMS, firmware y configuración del driver Realtek |
 | `wallpapers/` | Fondos que instala el script |
 | `packages.sh` | Paquetes base de Debian |
