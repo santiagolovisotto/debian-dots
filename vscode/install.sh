@@ -20,6 +20,8 @@ EOF
 
 sudo apt update
 sudo apt install -y code
-code --install-extension rendinjast.amoled-black
-code --install-extension be5invis.vscode-icontheme-nomo-dark
-code --install-extension ms-azuretools.vscode-containers
+# Instalar las extensiones declaradas sin desinstalar las demás.
+while IFS= read -r extension || [[ -n "$extension" ]]; do
+    [[ -z "$extension" || "$extension" == \#* ]] && continue
+    code --install-extension "$extension"
+done < "$(dirname "$0")/extensions.txt"

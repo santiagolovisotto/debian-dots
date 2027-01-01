@@ -22,6 +22,9 @@ cp -f bash/.bashrc "$HOME/.bashrc"
 cp -f bash/.bash_profile "$HOME/.bash_profile"
 hash -r
 
+# Firefox
+python3 firefox/configure.py
+
 # Visual Studio Code
 mkdir -p "$HOME/.config/Code/User"
 cp -f vscode/settings.json "$HOME/.config/Code/User/settings.json"

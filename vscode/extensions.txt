@@ -1,0 +1,6 @@
+# Una extensión por línea. Podés agregar o quitar IDs de Marketplace.
+rendinjast.amoled-black
+be5invis.vscode-icontheme-nomo-dark
+ms-azuretools.vscode-containers
+ms-vscode.cpptools-themes
+ms-vscode.vscode-typescript-next

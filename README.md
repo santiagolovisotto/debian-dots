@@ -15,7 +15,8 @@ No es un instalador genérico: refleja las decisiones de este setup. Usa Sway y 
 | Herramientas | Firefox, VLC para audio y video, compatibilidad i386 para Steam, utilidades de terminal, Bluetooth, discos extraíbles e impresión |
 | IA local | Ollama, Qwen2.5-Coder 3B, `aicommit`, OpenCode Desktop y Open WebUI en `http://localhost:3001` |
 | Wi-Fi | Driver Realtek `rtw88` instalado con DKMS, configuración y firmware |
-| VS Code | Instalación por APT, tema AMOLED, iconos Nomo Dark, preferencias personales y Container Tools |
+| Firefox | Barra lateral a la derecha y pestañas verticales mediante preferencias del perfil |
+| VS Code | Instalación por APT, preferencias y extensiones declaradas en el repo |
 | Contenedores | Docker Engine, Compose y Buildx; agrega tu usuario al grupo `docker` |
 | Desarrollo web | Node.js 24 LTS, TypeScript y NestJS CLI, con npm global configurado para tu usuario |
 | Pantallas | Sway detecta las pantallas conectadas; `nwg-displays` permite acomodarlas y guardar el diseño |
@@ -39,6 +40,33 @@ El driver `rtw88` se instala desde la copia del repo mediante DKMS, por lo que r
 
 Una vez que terminó, el sistema y las configuraciones quedan instalados en Debian; podés borrar la carpeta del repositorio. Después de reiniciar, iniciá sesión en la consola y ejecutá `sway` para entrar al escritorio. Si elegís no reiniciar en el momento, cerrá sesión y volvé a entrar para que se active el grupo `docker`.
 
+## Firefox y VS Code
+
+Las preferencias de Firefox están en [firefox/user.js](firefox/user.js). El instalador las agrega al perfil predeterminado y conserva otras entradas de `user.js`. Si ya existía el archivo, guarda una copia en `user.js.debian-dots.bak` junto al original. Reiniciá Firefox para aplicarlas. Firefox vuelve a leer `user.js` al iniciar, así que para conservar un cambio hecho desde la interfaz también tenés que editar o quitar la preferencia correspondiente del archivo del repo y volver a ejecutar la configuración. Los nombres de estas preferencias pueden cambiar entre versiones de Firefox.
+
+Para aplicar solo esos ajustes desde la raíz del repo
+
+```sh
+python3 firefox/configure.py
+```
+
+Las extensiones de VS Code se editan en [vscode/extensions.txt](vscode/extensions.txt), una por línea con su identificador de Marketplace. El instalador las agrega sin quitar las que ya tengas. Para consultar tus extensiones instaladas
+
+```sh
+code --list-extensions
+```
+
+Para instalar las de la lista sin repetir la instalación de APT
+
+```sh
+while IFS= read -r extension || [ -n "$extension" ]; do
+    case "$extension" in ''|\#*) continue ;; esac
+    code --install-extension "$extension"
+done < vscode/extensions.txt
+```
+
+La lista inicial incluye el tema AMOLED, los iconos Nomo Dark, Container Tools, temas de C++ y la versión de desarrollo de TypeScript. El instalador no copia cuentas, contraseñas ni datos de navegación.
+
 ## Empezar con NestJS
 
 El instalador deja disponibles `node`, `npm`, `tsc` y `nest`. NestJS se usa con su flujo habitual; no hace falta copiar archivos de este repositorio a cada proyecto:
@@ -58,7 +86,8 @@ Docker Compose queda instalado por separado, listo para que lo uses cuando lo ne
 | `bash/`, `foot/`, `sway/` | Configuración de shell, terminal y compositor |
 | `noctalia/` | Instalación y preferencias de Noctalia |
 | `xdg-desktop-portal/` | Diálogos KDE para elegir archivos y aplicaciones en Sway |
-| `vscode/` | Instalador APT y preferencias de VS Code |
+| `vscode/` | Instalador APT, preferencias y lista de extensiones de VS Code |
+| `firefox/` | Preferencias de Firefox y configuración del perfil |
 | `docker/` | Instalación y configuración de Docker Engine y Compose |
 | `node/` | Instalación de Node.js, TypeScript y NestJS |
 | `ai/` | Ollama, OpenCode Desktop, Open WebUI y el asistente local de mensajes de commit |

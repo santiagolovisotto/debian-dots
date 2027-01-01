@@ -84,6 +84,7 @@ sudo apt install -y \
     unrar-free \
     bzip2 \
     bzip3 \
+    python3 \
     firefox-esr
 
 
