@@ -4,3 +4,10 @@ be5invis.vscode-icontheme-nomo-dark
 ms-azuretools.vscode-containers
 ms-vscode.cpptools-themes
 ms-vscode.vscode-typescript-next
+# Java, Maven, Gradle, depuración y pruebas.
+vscjava.vscode-java-pack
+# Spring Boot, Spring Initializr y dashboard.
+vmware.vscode-boot-dev-pack
+# XML y análisis estático de código.
+redhat.vscode-xml
+sonarsource.sonarlint-vscode

@@ -17,6 +17,7 @@ No es un instalador genérico: refleja las decisiones de este setup. Usa Sway y 
 | Wi-Fi | Driver Realtek `rtw88` instalado con DKMS, configuración y firmware |
 | Firefox | Barra lateral a la derecha y pestañas verticales mediante preferencias del perfil |
 | VS Code | Instalación por APT, preferencias y extensiones declaradas en el repo |
+| Java | OpenJDK 21, Maven, Gradle y herramientas de Java y Spring Boot en VS Code |
 | Contenedores | Docker Engine, Compose y Buildx; agrega tu usuario al grupo `docker` |
 | Desarrollo web | Node.js 24 LTS, TypeScript y NestJS CLI, con npm global configurado para tu usuario |
 | Pantallas | Sway detecta las pantallas conectadas; `nwg-displays` permite acomodarlas y guardar el diseño |
@@ -67,6 +68,33 @@ done < vscode/extensions.txt
 
 La lista inicial incluye el tema AMOLED, los iconos Nomo Dark, Container Tools, temas de C++ y la versión de desarrollo de TypeScript. El instalador no copia cuentas, contraseñas ni datos de navegación.
 
+## Desarrollo con Java
+
+El instalador configura OpenJDK 21 de Debian 13, Maven y Gradle 8.14.3. Gradle se descarga de su sitio oficial y se verifica con SHA-256. `JAVA_HOME` apunta a `/usr/lib/jvm/default-java` y Gradle queda en `~/.local/bin`. El entorno se carga al iniciar sesión y al abrir Bash.
+
+VS Code instala [Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack) y [Spring Boot Extension Pack](https://marketplace.visualstudio.com/items?itemName=vmware.vscode-boot-dev-pack), además de soporte XML y análisis con SonarQube for IDE. Incluyen autocompletado, navegación, refactorización, depuración, ejecución de pruebas JUnit/TestNG y exploradores de Maven y Gradle. Spring Tools agrega Spring Initializr y el panel de aplicaciones Spring Boot. El análisis conectado de Sonar requiere configurar un servidor o servicio.
+
+Para instalar solo Java y actualizar las extensiones desde la raíz del repo
+
+```sh
+bash java/install.sh
+bash vscode/install-extensions.sh
+```
+
+El instalador agrega las opciones Java a los ajustes de usuario de VS Code y conserva el resto. Si modifica un archivo existente, guarda una copia como `settings.json.debian-dots.bak`. Cerrá y volvé a abrir sesión para que las aplicaciones del escritorio reciban el entorno actualizado.
+
+Comprobá la instalación con
+
+```sh
+java -version
+javac -version
+echo "$JAVA_HOME"
+mvn --version
+gradle --version
+```
+
+Abrí la carpeta de un proyecto con `code .`. En proyectos existentes, usá `./mvnw test` o `./gradlew test` cuando incluyan el wrapper. Para crear una aplicación Spring Boot desde VS Code, abrí la paleta de comandos y buscá **Spring Initializr: Create a Maven Project**.
+
 ## Empezar con NestJS
 
 El instalador deja disponibles `node`, `npm`, `tsc` y `nest`. NestJS se usa con su flujo habitual; no hace falta copiar archivos de este repositorio a cada proyecto:
@@ -90,6 +118,7 @@ Docker Compose queda instalado por separado, listo para que lo uses cuando lo ne
 | `firefox/` | Preferencias de Firefox y configuración del perfil |
 | `docker/` | Instalación y configuración de Docker Engine y Compose |
 | `node/` | Instalación de Node.js, TypeScript y NestJS |
+| `java/` | Instalación de JDK, Maven, Gradle y entorno de terminal |
 | `ai/` | Ollama, OpenCode Desktop, Open WebUI y el asistente local de mensajes de commit |
 | `drivers/rtw88/` | Fuente, DKMS, firmware y configuración del driver Realtek |
 | `wallpapers/` | Fondos que instala el script |

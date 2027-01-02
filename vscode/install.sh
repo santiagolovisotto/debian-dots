@@ -20,8 +20,4 @@ EOF
 
 sudo apt update
 sudo apt install -y code
-# Instalar las extensiones declaradas sin desinstalar las demás.
-while IFS= read -r extension || [[ -n "$extension" ]]; do
-    [[ -z "$extension" || "$extension" == \#* ]] && continue
-    code --install-extension "$extension"
-done < "$(dirname "$0")/extensions.txt"
+bash "$(dirname "$0")/install-extensions.sh"

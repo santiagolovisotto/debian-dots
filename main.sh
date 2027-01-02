@@ -31,6 +31,9 @@ bash packages.sh
 echo -e "${G}Installing local AI commit helper...${RESET}"
 bash ai/ollama.sh
 
+echo -e "${G}Installing Java, Maven and Gradle...${RESET}"
+bash java/install.sh
+
 echo -e "${G}Installing Visual Studio Code...${RESET}"
 bash vscode/install.sh
 

@@ -62,6 +62,9 @@ fi
 
 # Exports
 export PATH="$HOME/.local/bin:$PATH"
+if [ -r "${XDG_CONFIG_HOME:-$HOME/.config}/java/env.sh" ]; then
+    . "${XDG_CONFIG_HOME:-$HOME/.config}/java/env.sh"
+fi
 export QT_QPA_PLATFORM=wayland
 export QT_QPA_PLATFORMTHEME=kde
 export MOZ_ENABLE_WAYLAND=1

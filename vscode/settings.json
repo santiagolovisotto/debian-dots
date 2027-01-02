@@ -1,4 +1,12 @@
 {
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-21",
+            "path": "/usr/lib/jvm/default-java",
+            "default": true
+        }
+    ],
+    "java.import.gradle.java.home": "/usr/lib/jvm/default-java",
     "editor.tabSize": 4,
     "editor.insertSpaces": true,
     "editor.lineNumbers": "on",
